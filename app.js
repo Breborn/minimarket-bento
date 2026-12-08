@@ -914,8 +914,73 @@ function submitOrderToWhatsApp() {
   window.open(`https://wa.me/${WA_MARKET}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
 }
 
+/* ================= BENTO VIDEO-STYLE MOTION REEL ================= */
+function initBentoMotionReel() {
+  const reel = document.getElementById('bentoMotionReel');
+  if (!reel) return;
+
+  const frames = [...reel.querySelectorAll('.reel-frame')];
+  const segments = [...document.querySelectorAll('#reelProgressBars .reel-seg')];
+  const labelEl = document.getElementById('reelSceneLabel');
+  const toggleBtn = document.getElementById('reelToggleBtn');
+  const toggleIcon = document.getElementById('reelToggleIcon');
+
+  let current = 0;
+  let paused = false;
+  let timer = null;
+  const DURATION = 5500;
+
+  function goToScene(idx) {
+    current = ((idx % frames.length) + frames.length) % frames.length;
+    frames.forEach((f, i) => f.classList.toggle('active', i === current));
+
+    if (labelEl && frames[current]) {
+      labelEl.textContent = frames[current].dataset.label || '';
+    }
+
+    segments.forEach((seg, i) => {
+      seg.classList.remove('active', 'done');
+      if (i < current) {
+        seg.classList.add('done');
+      } else if (i === current) {
+        // Force animation restart when switching scene
+        void seg.offsetWidth;
+        seg.classList.add('active');
+      }
+    });
+  }
+
+  function startTimer() {
+    clearInterval(timer);
+    if (!paused) {
+      timer = setInterval(() => goToScene(current + 1), DURATION);
+    }
+  }
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      paused = !paused;
+      reel.classList.toggle('is-paused', paused);
+      if (toggleIcon) toggleIcon.textContent = paused ? '▶' : '⏸';
+      if (paused) clearInterval(timer);
+      else startTimer();
+    });
+  }
+
+  segments.forEach((seg) => {
+    seg.addEventListener('click', () => {
+      goToScene(Number(seg.dataset.jumpScene));
+      startTimer();
+    });
+  });
+
+  goToScene(0);
+  startTimer();
+}
+
 /* ================= INIT ================= */
 function init() {
+  initBentoMotionReel();
   initAgeGate();
   const qAdd = document.getElementById('bentoQuickAddCombo');
   if (qAdd) qAdd.addEventListener('click', () => changeCartQty('c1', 1));

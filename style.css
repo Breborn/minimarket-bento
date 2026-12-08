@@ -199,45 +199,182 @@ button { cursor: pointer; border: none; background: none; }
   transition: var(--transition);
 }
 
-/* Main Hero Tile */
+/* Main Hero Tile: Full-Width Panoramic Motion Reel */
 .tile-main-hero {
-  grid-column: span 7;
-  grid-row: span 2;
-  min-height: 430px;
+  grid-column: span 12;
+  min-height: 540px;
+  height: clamp(500px, 66vh, 630px);
   display: flex;
-  align-items: flex-end;
-  padding: 2rem;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.5rem 2.8rem 2.6rem;
   color: #FFF;
 }
-.tile-bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+
+/* Video-Style Ken Burns Motion Reel */
+.bento-motion-reel {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  background: #0B1215;
+}
+.reel-frame {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.35s ease-in-out;
+  will-change: opacity;
+}
+.reel-frame.active {
+  opacity: 1;
+  z-index: 2;
+}
+.reel-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: center center;
+  will-change: transform;
+}
+.reel-frame.motion-pan-right img { animation: kbPanRight 8s linear infinite alternate; }
+.reel-frame.motion-zoom-left img { animation: kbZoomLeft 8s linear infinite alternate; }
+.reel-frame.motion-pan-up img { animation: kbPanUp 8s linear infinite alternate; }
+.reel-frame.motion-zoom-right img { animation: kbZoomRight 8s linear infinite alternate; }
+.bento-motion-reel.is-paused .reel-frame img { animation-play-state: paused !important; }
+
+@keyframes kbPanRight {
+  0% { transform: scale(1.04) translate3d(-2%, 0, 0); }
+  100% { transform: scale(1.15) translate3d(2%, -1%, 0); }
+}
+@keyframes kbZoomLeft {
+  0% { transform: scale(1.14) translate3d(2%, -1%, 0); }
+  100% { transform: scale(1.04) translate3d(-2%, 1%, 0); }
+}
+@keyframes kbPanUp {
+  0% { transform: scale(1.06) translate3d(0, 2%, 0); }
+  100% { transform: scale(1.16) translate3d(-1.5%, -2%, 0); }
+}
+@keyframes kbZoomRight {
+  0% { transform: scale(1.05) translate3d(-1.5%, -1%, 0); }
+  100% { transform: scale(1.15) translate3d(1.5%, 1.5%, 0); }
+}
+
 .tile-main-scrim {
   position: absolute;
   inset: 0;
   z-index: 2;
-  background: linear-gradient(180deg, rgba(15, 23, 42, 0.12) 0%, rgba(15, 23, 42, 0.76) 100%);
+  background: linear-gradient(12deg, rgba(10, 18, 16, 0.78) 0%, rgba(10, 18, 16, 0.34) 48%, rgba(10, 18, 16, 0.12) 100%);
 }
-.tile-main-content { position: relative; z-index: 3; max-width: 560px; }
+
+/* Top Reel Live Pill & Pause Toggle */
+.hero-reel-topbar {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.reel-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(15, 23, 42, 0.58);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #FFF;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  padding: 0.38rem 0.85rem;
+  border-radius: var(--radius-pill);
+}
+.reel-live-pill strong { color: #A7F3D0; }
+.reel-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #34D399;
+  box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+  animation: reelPulse 1.8s infinite;
+}
+@keyframes reelPulse {
+  0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
+  70% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+}
+.reel-toggle-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.58);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #FFF;
+  font-size: 0.85rem;
+  display: grid;
+  place-items: center;
+  transition: var(--transition);
+}
+.reel-toggle-btn:hover { background: var(--orange-pop); border-color: var(--orange-pop); }
+
+.tile-main-content { position: relative; z-index: 3; max-width: 680px; margin-top: auto; }
 .bento-status-pill {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
   background: rgba(255, 255, 255, 0.94);
   color: var(--ink);
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 800;
-  padding: 0.36rem 0.85rem;
+  padding: 0.38rem 0.9rem;
   border-radius: var(--radius-pill);
   margin-bottom: 0.9rem;
 }
 .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #10B981; }
 .bento-hero-title {
   font-family: var(--font-display);
-  font-size: clamp(1.9rem, 3.2vw, 2.8rem);
-  line-height: 1.08;
-  margin-bottom: 0.65rem;
-  letter-spacing: -0.02em;
+  font-size: clamp(2.2rem, 4.2vw, 3.55rem);
+  line-height: 1.05;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.025em;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.32);
 }
-.bento-hero-desc { font-size: 0.96rem; color: rgba(255, 255, 255, 0.92); margin-bottom: 1.2rem; }
+.bento-hero-desc { font-size: 1.04rem; color: rgba(255, 255, 255, 0.95); margin-bottom: 1.35rem; max-width: 600px; }
+
+/* Bottom Cinema Progress Segments */
+.reel-progress-bar {
+  position: absolute;
+  left: 2.8rem;
+  right: 2.8rem;
+  bottom: 1.15rem;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.55rem;
+}
+.reel-seg {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.28);
+  overflow: hidden;
+  position: relative;
+}
+.reel-seg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 0;
+  background: #FFF;
+  border-radius: 999px;
+}
+.reel-seg.done::after { width: 100%; }
+.reel-seg.active::after { animation: segFill 5.5s linear forwards; }
+.bento-motion-reel.is-paused ~ .reel-progress-bar .reel-seg.active::after { animation-play-state: paused; }
+@keyframes segFill {
+  from { width: 0%; }
+  to { width: 100%; }
+}
 .bento-hero-ctas { display: flex; gap: 0.65rem; flex-wrap: wrap; }
 .btn-bento-primary {
   display: inline-flex;
@@ -297,7 +434,7 @@ button { cursor: pointer; border: none; background: none; }
 
 /* Tile 3: Shipping Metric */
 .tile-shipping {
-  grid-column: span 2;
+  grid-column: span 3;
   background: var(--citrus-bg);
   border-color: rgba(234, 88, 12, 0.18);
   padding: 1.25rem;
@@ -311,7 +448,7 @@ button { cursor: pointer; border: none; background: none; }
 
 /* Tile 4: Star Combo Quick-Add */
 .tile-star-combo {
-  grid-column: span 3;
+  grid-column: span 4;
   padding: 1.2rem 1.25rem;
   display: flex;
   flex-direction: column;
@@ -695,7 +832,7 @@ button { cursor: pointer; border: none; background: none; }
 @media (max-width: 960px) {
   .bento-nav-links { display: none; }
   .mobile-menu-btn { display: inline-flex; }
-  .tile-main-hero { grid-column: span 12; min-height: 330px; }
+  .tile-main-hero { grid-column: span 12; min-height: 460px; height: auto; padding: 1.25rem 1.8rem 2.2rem; }
   .tile-cava { grid-column: span 12; }
   .tile-shipping { grid-column: span 5; }
   .tile-star-combo { grid-column: span 7; }
@@ -719,14 +856,17 @@ button { cursor: pointer; border: none; background: none; }
   .cart-badge-total { font-size: 0.78rem; }
   .mobile-menu-btn { width: 36px; height: 36px; }
 
-  /* Compact Bento Hero on Mobile */
+  /* Compact Bento Hero on Mobile (larger panoramic reel feel) */
   .bento-hero-section { padding: 0.35rem 0 0.8rem; }
   .bento-hero-grid { gap: 0.55rem; grid-auto-rows: auto; }
   .bento-tile { border-radius: 16px; }
-  .tile-main-hero { min-height: 290px; padding: 1.15rem; }
+  .tile-main-hero { min-height: 400px; height: auto; padding: 0.95rem 1.05rem 1.65rem; }
+  .reel-live-pill { font-size: 0.64rem; padding: 0.3rem 0.65rem; }
+  .reel-toggle-btn { width: 30px; height: 30px; font-size: 0.74rem; }
+  .reel-progress-bar { left: 1.05rem; right: 1.05rem; bottom: 0.72rem; gap: 0.38rem; }
   .bento-status-pill { font-size: 0.66rem; padding: 0.28rem 0.65rem; margin-bottom: 0.55rem; }
-  .bento-hero-title { font-size: 1.5rem; margin-bottom: 0.45rem; }
-  .bento-hero-desc { font-size: 0.8rem; margin-bottom: 0.85rem; }
+  .bento-hero-title { font-size: 1.62rem; margin-bottom: 0.45rem; }
+  .bento-hero-desc { font-size: 0.82rem; margin-bottom: 0.95rem; }
   .bento-hero-ctas { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; width: 100%; }
   .btn-bento-primary, .btn-bento-glass { padding: 0.62rem 0.5rem; font-size: 0.76rem; justify-content: center; }
 
