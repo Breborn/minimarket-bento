@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>BENTO MARKET • Minimarket &amp; Botillería Express | Pedidos Online</title>
+  <meta name="description" content="Minimarket moderno y botillería con cava fría a 2°C en formato Bento Grid. Abarrotes, pan del día, combos y licores (+18) con retiro express o delivery directo por WhatsApp.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css?v=1.0">
+</head>
+<body>
+
+  <!-- Top Announcement Bar (Breborn) -->
+  <aside class="breborn-top-bar">
+    <div class="breborn-container">
+      <div class="breborn-center-msg">
+        <span class="breborn-pulse"></span>
+        <span class="breborn-text">Proyecto de página creado por <a href="https://breborn.cl" target="_blank" rel="noopener"><strong>Breborn</strong></a></span>
+      </div>
+      <a href="https://wa.me/56956823670?text=%C2%A1Hola%20Breborn!%20Me%20encant%C3%B3%20la%20maqueta%20Bento%20Grid%20de%20Minimarket%20y%20Botiller%C3%ADa.%20Quiero%20cotizar%20una%20web%20as%C3%AD%20para%20mi%20local." target="_blank" rel="noopener" class="breborn-btn">
+        Cotizar mi página ➔
+      </a>
+    </div>
+  </aside>
+
+  <!-- Floating Glass-Pill Bento Header -->
+  <header class="bento-header" id="navbar">
+    <div class="bento-nav-shell">
+      <a href="#" class="bento-brand" aria-label="Inicio Bento Market">
+        <span class="bento-logo-mark">BM</span>
+        <span class="bento-brand-copy">
+          <strong>BENTO MARKET</strong>
+          <small>Minimarket &amp; Botillería</small>
+        </span>
+      </a>
+
+      <nav class="bento-nav-links" aria-label="Navegación Principal">
+        <a href="#catalogo" class="b-nav-link" data-jump-cat="combos">Combos</a>
+        <a href="#catalogo" class="b-nav-link" data-jump-cat="frescos">Almacén</a>
+        <a href="#catalogo" class="b-nav-link" data-jump-cat="cervezas">Botillería <span class="pill-18">+18</span></a>
+        <a href="#horarios" class="b-nav-link">Horarios</a>
+      </nav>
+
+      <div class="bento-nav-actions">
+        <button type="button" class="cart-pill-btn" id="openCartHeaderBtn" aria-label="Abrir canasta de compras">
+          <span class="cart-emoji">🛒</span>
+          <span class="cart-badge-num" id="headerCartCount">0</span>
+          <strong class="cart-badge-total" id="headerCartTotal">$0</strong>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Abrir menú" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div class="mobile-nav-drawer" id="mobileNavDrawer">
+      <a href="#catalogo" class="m-nav-item" data-jump-cat="combos">🔥 Combos &amp; Promos</a>
+      <a href="#catalogo" class="m-nav-item" data-jump-cat="frescos">🥖 Pan del Día &amp; Abarrotes</a>
+      <a href="#catalogo" class="m-nav-item" data-jump-cat="cervezas">🍺 Botillería Helada (+18)</a>
+      <a href="#horarios" class="m-nav-item">🕒 Horarios &amp; Despacho</a>
+      <button type="button" class="btn-bento-primary btn-full" id="openCartMobileMenuBtn">🛒 Ver Canasta (<span id="mobileMenuCartCount">0</span>)</button>
+    </div>
+  </header>
+
+  <!-- SIGNATURE BENTO GRID HERO -->
+  <section class="bento-hero-section" id="inicio">
+    <div class="section-container">
+      <div class="bento-hero-grid">
+
+        <!-- Tile 1: Main Visual Store Showcase (Large 2x2) -->
+        <div class="bento-tile tile-main-hero">
+          <img src="assets/hero_minimarket_interior.jpg" alt="Interior moderno de Minimarket y Botillería" class="tile-bg-img" fetchpriority="high">
+          <div class="tile-main-scrim"></div>
+          <div class="tile-main-content">
+            <span class="bento-status-pill">
+              <span class="live-dot"></span> Abierto ahora • Delivery 25 min • 0% comisión apps
+            </span>
+            <h1 class="bento-hero-title">Tu Minimarket &amp; Botillería en modo express.</h1>
+            <p class="bento-hero-desc">
+              Pan del día, despensa completa y cava fría a 2°C con cervezas, vinos y destilados (+18). Arma tu canasta y pide directo a WhatsApp.
+            </p>
+            <div class="bento-hero-ctas">
+              <a href="#catalogo" class="btn-bento-primary" data-jump-cat="combos">🛒 Pedir Ahora</a>
+              <a href="#catalogo" class="btn-bento-glass" data-jump-cat="cervezas">🍺 Botillería +18</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tile 2: Cold Cellar +18 Feature (Dark Emerald) -->
+        <a href="#catalogo" class="bento-tile tile-cava" data-jump-cat="cervezas">
+          <div class="tile-cava-top">
+            <span class="bento-chip-cold">❄️ CAVA 2°C</span>
+            <span class="bento-chip-18">+18</span>
+          </div>
+          <div class="tile-cava-body">
+            <div>
+              <h2>Botillería Siempre Helada</h2>
+              <p>Six-packs artesanales, vinos reserva, espumantes y hielo listo.</p>
+            </div>
+            <img src="assets/botilleria_cervezas_vinos.jpg" alt="Cervezas y vinos fríos" class="tile-mini-thumb">
+          </div>
+        </a>
+
+        <!-- Tile 3: Free Delivery Metric (Warm Citrus) -->
+        <div class="bento-tile tile-shipping">
+          <span class="tile-kicker">DESPACHO PROPIO</span>
+          <strong class="tile-big-stat">$0</strong>
+          <p><strong>Envío Gratis</strong> en pedidos sobre $25.000 o Retiro Express en 10 min.</p>
+        </div>
+
+        <!-- Tile 4: Featured Quick-Add Star Combo -->
+        <div class="bento-tile tile-star-combo">
+          <div class="star-combo-head">
+            <span class="bento-chip-promo">🔥 MÁS PEDIDO</span>
+            <span class="bento-chip-18">+18</span>
+          </div>
+          <div class="star-combo-row">
+            <img src="assets/combos_picoteo_previa.jpg" alt="Combo Piscola Lista" class="star-combo-img">
+            <div>
+              <h3>Combo Piscola Lista</h3>
+              <span class="star-combo-sub">Pisco 35° + Cola 2.5L + Hielo</span>
+              <div class="star-combo-price-row">
+                <strong>$14.500</strong>
+                <button type="button" class="btn-quick-add" id="bentoQuickAddCombo">＋ Sumar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE CATALOG (Same Full 36-Product Functionality + 3-per-row Mobile) -->
+  <section class="section" id="catalogo">
+    <div class="section-container">
+      <div class="bento-section-head">
+        <div>
+          <span class="editorial-kicker">CATÁLOGO EN VIVO • PRECIO DE LOCAL</span>
+          <h2 class="section-title-bento">Explora y arma tu canasta</h2>
+        </div>
+        <p class="section-sub-bento">Combina pan, abarrotes y botillería helada en un solo pedido directo por WhatsApp.</p>
+      </div>
+
+      <!-- Search & Quick Filter Toolbar -->
+      <div class="catalog-toolbar">
+        <div class="search-box-wrap">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input type="search" id="catalogSearchInput" placeholder="Buscar cerveza, pisco, pan o hielo..." aria-label="Buscar productos en el minimarket">
+          <button type="button" class="clear-search-btn" id="clearSearchBtn" hidden aria-label="Limpiar búsqueda">✕</button>
+        </div>
+
+        <div class="quick-toggles">
+          <button type="button" class="q-chip active" data-qfilter="all">Todos</button>
+          <button type="button" class="q-chip" data-qfilter="cold">❄️ En Frío</button>
+          <button type="button" class="q-chip" data-qfilter="promo">🔥 Ofertas</button>
+        </div>
+      </div>
+
+      <!-- 6 Category Tabs (Horizontal Bento pills on Desktop, 3x2 grid on Mobile) -->
+      <div class="category-tabs-bar" id="categoryTabs" role="tablist">
+        <button type="button" class="cat-tab active" data-cat="combos">
+          <span class="cat-icon">🔥</span>
+          <span class="cat-label-full">Combos &amp; Promos</span>
+          <span class="cat-label-short">Combos</span>
+        </button>
+        <button type="button" class="cat-tab" data-cat="cervezas">
+          <span class="cat-icon">🍺</span>
+          <span class="cat-label-full">Cervezas &amp; Sidras</span>
+          <span class="cat-label-short">Cervezas</span>
+          <small class="cat-18">+18</small>
+        </button>
+        <button type="button" class="cat-tab" data-cat="licores">
+          <span class="cat-icon">🥃</span>
+          <span class="cat-label-full">Vinos &amp; Destilados</span>
+          <span class="cat-label-short">Licores</span>
+          <small class="cat-18">+18</small>
+        </button>
+        <button type="button" class="cat-tab" data-cat="frescos">
+          <span class="cat-icon">🥖</span>
+          <span class="cat-label-full">Pan, Lácteos &amp; Frescos</span>
+          <span class="cat-label-short">Pan &amp; Frescos</span>
+        </button>
+        <button type="button" class="cat-tab" data-cat="despensa">
+          <span class="cat-icon">🛒</span>
+          <span class="cat-label-full">Despensa &amp; Snacks</span>
+          <span class="cat-label-short">Despensa</span>
+        </button>
+        <button type="button" class="cat-tab" data-cat="bebidas">
+          <span class="cat-icon">🧊</span>
+          <span class="cat-label-full">Bebidas &amp; Hielo</span>
+          <span class="cat-label-short">Bebidas</span>
+        </button>
+      </div>
+
+      <!-- Responsible Alcohol Notice Strip -->
+      <div class="age18-category-strip" id="age18Strip" hidden>
+        <div class="age18-strip-left">
+          <span class="badge-18-solid">🔞 +18</span>
+          <span><strong>Venta exclusiva a mayores de 18 años (Ley 19.925).</strong> Solicitamos cédula de identidad vigente al entregar o retirar alcohol.</span>
+        </div>
+        <span class="age18-verified-pill" id="age18VerifiedBadge" hidden>✓ Edad +18 confirmada</span>
+      </div>
+
+      <!-- Dynamic Products Grid (3 per row Desktop & Mobile) -->
+      <div class="products-grid-3" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <!-- BENTO INFO, SCHEDULE & LEGAL HOURS GRID -->
+  <section class="section section-bento-info" id="horarios">
+    <div class="section-container">
+      <div class="bento-info-grid">
+
+        <div class="bento-tile info-tile-hours">
+          <span class="editorial-kicker">HORARIOS &amp; NORMATIVA LEGAL</span>
+          <h3>Cuándo puedes pedir o retirar</h3>
+          <div class="schedule-list">
+            <div class="sch-row"><span>🥖 Minimarket &amp; Panadería</span><strong>Lun–Dom • 08:00 a 23:00</strong></div>
+            <div class="sch-row"><span>🍷 Botillería +18 (Dom–Jue)</span><strong>09:00 a 00:00 (Ley 19.925)</strong></div>
+            <div class="sch-row"><span>🍺 Botillería +18 (Vie, Sáb y Vísp.)</span><strong>09:00 a 02:00 en local</strong></div>
+          </div>
+          <div class="info-tile-actions">
+            <a href="#catalogo" class="btn-bento-primary" data-jump-cat="combos">🛒 Armar Pedido</a>
+            <button type="button" class="btn-bento-outline" id="openCartBoardBtn">🛍️ Ver Canasta</button>
+          </div>
+        </div>
+
+        <div class="bento-tile info-tile-location">
+          <span class="editorial-kicker">UBICACIÓN &amp; COBERTURA</span>
+          <h3>Av. Principal 742, Esq. Los Arrayanes</h3>
+          <p>Reparto rápido en radio de 4,5 km ($1.500 fijo o <strong>GRATIS desde $25.000</strong>). Retiro express sin filas en caja preferencial.</p>
+          <div class="payment-pills">
+            <span>💳 Redcompra en puerta</span>
+            <span>🏦 Transferencia</span>
+            <span>💵 Efectivo</span>
+          </div>
+        </div>
+
+        <div class="bento-tile info-tile-photo">
+          <img src="assets/frescos_pan_despensa.jpg" alt="Pan fresco y productos diarios" loading="lazy">
+          <div class="info-photo-caption">
+            <strong>Pan Calentito &amp; Frescos</strong>
+            <span>Doble horneada diaria</span>
+          </div>
+        </div>
+
+        <div class="bento-tile info-tile-photo">
+          <img src="assets/bebidas_hielo_frio.jpg" alt="Hielo purificado y bebidas frías" loading="lazy">
+          <div class="info-photo-caption">
+            <strong>Hielo &amp; Bebidas a 2°C</strong>
+            <span>Sin recargo de apps</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Commercial Breborn Bento Banner -->
+  <section class="breborn-promo-section">
+    <div class="section-container">
+      <div class="breborn-promo-card">
+        <div>
+          <span class="promo-tag">DISEÑO BENTO GRID • BREBORN.CL</span>
+          <h3>¿Quieres esta web Bento Grid para tu Minimarket o Botillería?</h3>
+          <p>Catálogo interactivo con buscador, control de edad +18, despacho automático y pedidos directo a tu WhatsApp en 4 a 5 días hábiles.</p>
+        </div>
+        <a href="https://wa.me/56956823670?text=%C2%A1Hola%20Breborn!%20Vi%20la%20muestra%20Bento%20Grid%20de%20Minimarket%20y%20quiero%20una%20p%C3%A1gina%20as%C3%AD%20para%20mi%20local." target="_blank" rel="noopener" class="btn-promo-breborn">
+          Quiero esta web ➔
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer-bento">
+    <div class="section-container footer-grid">
+      <div>
+        <strong>BENTO MARKET • Minimarket &amp; Botillería</strong>
+        <p>Muestra demostrativa • Bebe con moderación • Prohibida la venta de alcohol a menores de 18 años.</p>
+      </div>
+      <span class="footer-credit">Proyecto de página creado por <a href="https://breborn.cl" target="_blank" rel="noopener"><strong>Breborn</strong></a></span>
+    </div>
+  </footer>
+
+  <!-- Floating Bottom Cart Bar -->
+  <div class="floating-cart-bar" id="floatingCartBar" hidden>
+    <div class="fcb-left">
+      <span class="fcb-count" id="fcbCount">0</span>
+      <div>
+        <strong id="fcbTitle">Tu Canasta</strong>
+        <small id="fcbDeliveryHint">Envío gratis desde $25.000</small>
+      </div>
+    </div>
+    <div class="fcb-right">
+      <strong class="fcb-total" id="fcbTotal">$0</strong>
+      <button type="button" class="fcb-btn" id="openCartFloatingBtn">Finalizar ➔</button>
+    </div>
+  </div>
+
+  <!-- Slide-Out Shopping Cart & WhatsApp Checkout Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Canasta de compra" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <span class="drawer-kicker">PEDIDO DIRECTO SIN COMISIONES</span>
+        <h3>🛒 Tu Canasta</h3>
+      </div>
+      <button type="button" class="drawer-close-btn" id="closeCartBtn" aria-label="Cerrar canasta">✕</button>
+    </div>
+
+    <div class="free-ship-box" id="freeShipBox">
+      <div class="free-ship-text" id="freeShipText">¡Envío GRATIS por compras desde $25.000!</div>
+      <div class="free-ship-track">
+        <div class="free-ship-fill" id="freeShipFill" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <div class="drawer-body">
+      <div class="delivery-mode-toggle" role="radiogroup" aria-label="Modalidad de entrega">
+        <button type="button" class="d-mode-btn active" data-dmode="delivery">
+          <strong>🛵 Delivery</strong>
+          <small>$1.500 (Gratis &gt;$25k)</small>
+        </button>
+        <button type="button" class="d-mode-btn" data-dmode="retiro">
+          <strong>🏪 Retiro en Local</strong>
+          <small>$0 • Listo en 10 min</small>
+        </button>
+      </div>
+
+      <div class="cart-items-list" id="cartItemsList"></div>
+
+      <div class="checkout-form-block" id="checkoutFormBlock" hidden>
+        <h4 class="checkout-subtitle">Datos para tu entrega</h4>
+
+        <div class="c-field">
+          <label for="chkName">Nombre y Apellido <span class="req">*</span></label>
+          <input type="text" id="chkName" placeholder="Ej: Rodrigo Muñoz" autocomplete="name">
+        </div>
+
+        <div class="c-field">
+          <label for="chkPhone">Teléfono / WhatsApp <span class="req">*</span></label>
+          <input type="tel" id="chkPhone" placeholder="Ej: +56 9 8765 4321" autocomplete="tel">
+        </div>
+
+        <div class="c-field" id="chkAddressGroup">
+          <label for="chkAddress">Dirección y N° / Depto <span class="req">*</span></label>
+          <input type="text" id="chkAddress" placeholder="Ej: Los Arrayanes 450, Casa 3" autocomplete="street-address">
+        </div>
+
+        <div class="c-field">
+          <label for="chkPayment">Medio de Pago</label>
+          <select id="chkPayment">
+            <option value="Tarjeta Débito / Crédito (Máquina inalámbrica)">💳 Tarjeta Débito / Crédito (llevamos máquina)</option>
+            <option value="Transferencia Bancaria">🏦 Transferencia Bancaria</option>
+            <option value="Efectivo">💵 Efectivo</option>
+          </select>
+        </div>
+
+        <div class="c-field">
+          <label for="chkNotes">Notas opcionales <small>(timbre, vuelto, etc.)</small></label>
+          <input type="text" id="chkNotes" placeholder="Ej: Portón café / Pago con $20.000">
+        </div>
+
+        <label class="age18-checkout-check" id="chkAge18Box" hidden>
+          <input type="checkbox" id="chkAge18Input">
+          <span><strong>🔞 Pedido con alcohol (+18):</strong> Declaro ser mayor de 18 años y presentaré cédula de identidad al recibir o retirar (Ley 19.925).</span>
+        </label>
+
+        <div class="checkout-alert" id="checkoutAlert" hidden></div>
+      </div>
+    </div>
+
+    <div class="drawer-footer" id="drawerFooter">
+      <div class="totals-breakdown">
+        <div class="t-row"><span>Subtotal productos</span><strong id="sumSubtotal">$0</strong></div>
+        <div class="t-row"><span id="sumDeliveryLabel">Despacho a domicilio</span><strong id="sumDelivery">$0</strong></div>
+        <div class="t-row t-row-grand"><span>Total a Pagar</span><strong id="sumGrandTotal">$0</strong></div>
+      </div>
+
+      <button type="button" class="btn-wa-checkout" id="sendOrderWaBtn">
+        <span>💬</span> Enviar Pedido por WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <!-- +18 Age Verification Modal -->
+  <div class="age-modal-overlay" id="ageGateModal" hidden role="dialog" aria-modal="true" aria-labelledby="ageModalTitle">
+    <div class="age-modal-card">
+      <span class="age-modal-badge">🔞 VENTA RESPONSABLE • LEY 19.925</span>
+      <h3 id="ageModalTitle">¿Eres mayor de 18 años?</h3>
+      <p>
+        Nuestra sección de <strong>Botillería y Combos con Alcohol</strong> es exclusiva para mayores de edad. Al entregar o retirar solicitamos cédula de identidad vigente.
+      </p>
+      <div class="age-modal-actions">
+        <button type="button" class="btn-age-yes" id="confirmAgeYesBtn">✓ Sí, tengo 18 años o más</button>
+        <button type="button" class="btn-age-no" id="confirmAgeNoBtn">Ver solo Almacén y Sin Alcohol</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js?v=1.0"></script>
+</body>
+</html>
